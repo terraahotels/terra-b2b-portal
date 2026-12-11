@@ -1,0 +1,20 @@
+# Environment & secrets (copy app/config.example.php -> app/config.php on Hostinger)
+/app/config.php
+
+# Runtime logs & user uploads
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/downloads/*
+!/storage/downloads/.gitkeep
+/public_html/uploads/hotels/*
+!/public_html/uploads/hotels/.gitkeep
+/public_html/uploads/brand/
+
+# Design reference file (local only)
+Terraa Hotels — B2B Partner Portal - Partner portal.html
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,19 @@
+# Fallback for Hostinger Git deployments where the repo root is cloned directly into public_html/
+# Safe when DocumentRoot is already /public_html (guarded by DOCUMENT_ROOT check).
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Only activate when the repo root itself is the web document root
+    RewriteCond %{DOCUMENT_ROOT}/public_html/index.php -f
+    RewriteRule ^(app|storage|vendor|cron)(/|$) - [F,L]
+
+    RewriteCond %{DOCUMENT_ROOT}/public_html/index.php -f
+    RewriteRule ^(database\.sql|composer\.json|composer\.lock|README\.md|\.gitignore)$ - [F,L]
+
+    RewriteCond %{DOCUMENT_ROOT}/public_html/index.php -f
+    RewriteCond %{REQUEST_URI} !^/public_html/
+    RewriteRule ^(.*)$ public_html/$1 [L]
+</IfModule>

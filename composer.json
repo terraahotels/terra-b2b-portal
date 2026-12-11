@@ -1,0 +1,12 @@
+{
+  "name": "terraa-hotels/b2b-partner-portal",
+  "description": "Terraa Hotels B2B Partner Portal (plain PHP 8.1+ & MySQL)",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "phpmailer/phpmailer": "^6.9"
+  },
+  "config": {
+    "optimize-autoloader": true
+  }
+}

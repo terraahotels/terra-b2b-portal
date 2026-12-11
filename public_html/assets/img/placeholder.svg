@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Terraa Hotels property">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1C303F"/>
+      <stop offset="100%" stop-color="#14232E"/>
+    </linearGradient>
+    <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#294354"/>
+      <stop offset="100%" stop-color="#182A36"/>
+    </linearGradient>
+    <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#213746"/>
+      <stop offset="100%" stop-color="#101D26"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="640" cy="115" r="34" fill="#E6BE55" opacity="0.22"/>
+  <path d="M0 360 L150 220 L280 310 L440 165 L610 295 L720 225 L800 285 L800 500 L0 500 Z" fill="url(#mtn1)"/>
+  <path d="M0 410 L190 290 L340 375 L520 245 L690 355 L800 305 L800 500 L0 500 Z" fill="url(#mtn2)"/>
+  <path d="M440 165 L408 210 L432 200 L452 216 L474 198 Z" fill="#F4F0E8" opacity="0.22"/>
+  <text x="400" y="458" text-anchor="middle" fill="#E6BE55" font-family="Georgia, serif" font-size="14" letter-spacing="6" opacity="0.7">TERRAA HOTELS · HIMACHAL</text>
+</svg>
