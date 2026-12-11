@@ -31,12 +31,8 @@ Plain PHP 8.1+ and MySQL/MariaDB (PDO) B2B Partner Portal built for Hostinger sh
 2. Open **phpMyAdmin** and import [`database.sql`](database.sql).
    - Seeds the 5 Himachal destinations, 8 Terraa properties (7 published, Raja's Palace draft), starter details for The Mangalam, and default settings.
 
-### 3. Install PHPMailer (Recommended)
-Run Composer locally or via Hostinger SSH:
-```bash
-composer install --no-dev --optimize-autoloader
-```
-*(Alternatively, download PHPMailer 6.9 and place its `src/` folder at `vendor/phpmailer/phpmailer/src/`. A lightweight native SMTP fallback is also built into `app/mailer.php`.)*
+### 3. PHPMailer (Already Bundled)
+Official PHPMailer 6.9.3 is committed directly in `vendor/phpmailer/phpmailer/src/` so no Composer build step is required on Hostinger shared hosting.
 
 ### 4. Configure `app/config.php`
 Edit `app/config.php` (never commit production secrets):
