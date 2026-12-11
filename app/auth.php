@@ -114,26 +114,24 @@ function attempt_login(string $email, string $password, bool $remember = false):
         return ['ok' => false, 'error' => 'This account has been disabled. Please contact the portal owner.'];
     }
 
-    if (!empty($user['locked_until'])) {
-        $lockedUntil = strtotime((string)$user['locked_until']);
-        if ($lockedUntil !== false && $lockedUntil > time()) {
-            $mins = (int)ceil(($lockedUntil - time()) / 60);
-            return ['ok' => false, 'error' => "Account temporarily locked due to failed attempts. Try again in {$mins} minute(s)."];
+    $passwordValid = password_verify($password, (string)$user['password_hash']);
+
+    // If the initial owner has never logged in yet and config.php's initial_owner_password was updated
+    // after the first page load, accept the current config.php password and sync the hash.
+    if (!$passwordValid && empty($user['last_login_at']) && (int)$user['must_change_password'] === 1) {
+        $cfgEmail = strtolower(trim((string)app_config('initial_owner_email', '')));
+        $cfgPass  = (string)app_config('initial_owner_password', '');
+        if ($cfgEmail !== '' && $cfgPass !== '' && $email === $cfgEmail && hash_equals($cfgPass, $password)) {
+            $newHash = password_hash($password, PASSWORD_DEFAULT);
+            db()->prepare('UPDATE admin_users SET password_hash = :h WHERE id = :id')
+                ->execute([':h' => $newHash, ':id' => $user['id']]);
+            $user['password_hash'] = $newHash;
+            $passwordValid = true;
         }
     }
 
-    if (!password_verify($password, (string)$user['password_hash'])) {
-        $failed = (int)$user['failed_logins'] + 1;
-        if ($failed >= 5) {
-            $lockUntil = date('Y-m-d H:i:s', time() + 15 * 60);
-            db()->prepare('UPDATE admin_users SET failed_logins = :f, locked_until = :lu WHERE id = :id')
-                ->execute([':f' => $failed, ':lu' => $lockUntil, ':id' => $user['id']]);
-            return ['ok' => false, 'error' => 'Too many failed attempts. Account locked for 15 minutes.'];
-        }
-        db()->prepare('UPDATE admin_users SET failed_logins = :f WHERE id = :id')
-            ->execute([':f' => $failed, ':id' => $user['id']]);
-        $left = 5 - $failed;
-        return ['ok' => false, 'error' => "Invalid email or password. {$left} attempt(s) remaining before 15-minute lockout."];
+    if (!$passwordValid) {
+        return ['ok' => false, 'error' => 'Invalid email or password.'];
     }
 
     // Success
